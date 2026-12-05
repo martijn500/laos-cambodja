@@ -5,8 +5,8 @@ import { test as base } from "@playwright/test";
  * one grey background layer, no tiles, fonts or sprites. The map then
  * loads at once and the same way on every run, so the tests measure this
  * app and not the speed of a third-party tile server (an LCP check failed
- * in CI on a slow tile response). Camera, markers and popups still work:
- * they depend on the map's projection, not on what it draws.
+ * in CI on a slow tile response). Camera and markers still work: they
+ * depend on the map's projection, not on what it draws.
  */
 const STUB_STYLE = {
   version: 8,
