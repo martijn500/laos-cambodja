@@ -1,6 +1,6 @@
 # Reisdagboek Laos & Cambodja
 
-Een kaart met per dag foto's, cartoons en een tijdlijn: <https://martijn500.github.io/laos-cambodja/>
+Een reisboek met per dag een kaart, foto's en cartoons: <https://martijn500.github.io/laos-cambodja/>
 
 Deze repo bevat alleen de reis. De app en de build komen uit privé-packages op GitHub Packages.
 
@@ -27,6 +27,18 @@ Deze repo bevat alleen de reis. De app en de build komen uit privé-packages op 
 | `npm run uploads` | Haalt de foto's uit de Drive-map en verwerkt ze |
 | `npm test` | Bouwt en draait de smoke-tests (Playwright) |
 
+## De packages bijwerken
+
+Een nieuwe versie van `@martijn500/*` is nog geen week oud, dus `.npmrc` weigert hem; voor onze eigen packages mag dat (ADR 0027 in `reisdagboek`):
+
+```sh
+npm install --min-release-age=0 --save-exact @martijn500/app@<versie> @martijn500/uploads@<versie> @martijn500/vite-plugin@<versie>
+node ../reisdagboek/scripts/check-lockfile.ts .
+npm test
+```
+
+Faalt de lockfile-check, draai de install dan terug. Breekt een smoke-test door een bewuste wijziging in de app, pas de test aan in dezelfde PR.
+
 ## Indeling
 
 ```
@@ -35,7 +47,7 @@ vite.config.ts    defineConfig(tripDiary(trip))
 index.html        alleen <!-- trip-diary -->: de plugin zet de pagina van de app ervoor in de plaats
 img/              foto's per dag, cartoons, startscherm
 public/           favicons
-e2e/              smoke-tests: start, een dag, toegankelijkheid
+e2e/              smoke-tests: het boek, een dag, toegankelijkheid
 ```
 
 ## GitHub
