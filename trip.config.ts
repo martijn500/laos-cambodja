@@ -8,6 +8,8 @@ import { defineTrip } from "@martijn500/vite-plugin";
 export default defineTrip({
   site: { origin: "https://martijn500.github.io", base: "/laos-cambodja/" },
   name: "Laos & Cambodja",
+  // The Arcade look; a trip without a look reads in Basis
+  look: { theme: "arcade" },
   title: { main: "LAOS & CAMBODJA", sub: "THE BRAINROT EXPEDITION" },
   documentTitle: "LAOS & CAMBODJA: THE BRAINROT EXPEDITION 🚀🔥",
   shareTitle: "Laos & Cambodja: the brainrot expedition",
@@ -20,24 +22,7 @@ export default defineTrip({
   period: "15 FEB — 4 MRT 2027",
   // Flight from Amsterdam, Dutch winter time (CET, UTC+1)
   departure: "2027-02-15T14:20:00+01:00",
-  // The end page's credits: PLAYER 1, PLAYER 2, then these roles
   players: ["Martijn", "Malou"],
-  credits: [
-    { role: "LEVEL DESIGN", names: ["Martijn", "Malou"] },
-    { role: "PHOTOGRAPHY", names: ["Martijn", "Malou"] },
-    {
-      role: "UI/UX DESIGN",
-      names: [
-        { name: "Martijn van der Wijst", url: "https://martijnvanderwijst.nl/" },
-      ],
-    },
-    {
-      role: "SFX",
-      names: [
-        { name: "Martijn van der Wijst", url: "https://martijnvanderwijst.nl/" },
-      ],
-    },
-  ],
   // One colour per destination; neighbouring destinations must differ
   themes: {
     amsterdam: "var(--neon-pink)",
